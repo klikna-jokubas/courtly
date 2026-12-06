@@ -1,0 +1,9 @@
+{% if status == "CONFIRMED" or status == "PAID" or status == "COMPLETED" %}
+<span class="badge bg-success">{{ status }}</span>
+{% elif status == "PENDING" %}
+<span class="badge bg-warning text-dark">{{ status }}</span>
+{% elif status == "CANCELLED" or status == "FAILED" %}
+<span class="badge bg-danger">{{ status }}</span>
+{% else %}
+<span class="badge bg-secondary">{{ status }}</span>
+{% endif %}

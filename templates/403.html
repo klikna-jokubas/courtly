@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block title %}Access denied - Courtly{% endblock %}
+
+{% block content %}
+<div class="alert alert-danger">
+    You do not have permission to perform this administration action.
+</div>
+<a href="{% url 'court_list' %}" class="btn btn-outline-secondary">← Back to courts</a>
+{% endblock %}

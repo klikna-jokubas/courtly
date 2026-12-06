@@ -124,6 +124,11 @@ def change_booking(request, booking_id):
         messages.error(request, "This booking cannot be changed.")
         return redirect("my_bookings")
 
+    # FR-33: inactive courts cannot be booked, including new time slots.
+    if not booking.court.is_active:
+        messages.error(request, "This court is no longer available for booking.")
+        return redirect("my_bookings")
+
     if request.method == "POST":
         form = BookingForm(
             request.POST,
