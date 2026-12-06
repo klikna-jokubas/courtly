@@ -1,6 +1,9 @@
 
+from datetime import datetime
+
 from django.conf import settings
 from django.db import models
+from django.utils import timezone
 
 from courts.models import Court
 
@@ -61,6 +64,28 @@ class Booking(models.Model):
 
     def __str__(self):
         return f"Booking #{self.id} - {self.user.username}"
+
+    def has_ended(self):
+        end = timezone.make_aware(
+            datetime.combine(self.time_slot.date, self.time_slot.end_time)
+        )
+        return end <= timezone.now()
+
+    def admin_status_change_allowed(self, new_status):
+        """
+        FR-37: PENDING/CONFIRMED -> CANCELLED,
+        CONFIRMED -> COMPLETED only after the time slot has ended.
+        Every other change is rejected.
+        """
+        S = self.BookingStatus
+
+        if new_status == S.CANCELLED:
+            return self.status in [S.PENDING, S.CONFIRMED]
+
+        if new_status == S.COMPLETED:
+            return self.status == S.CONFIRMED and self.has_ended()
+
+        return False
 
 
 class Payment(models.Model):

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Remove court - Courtly{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h2 class="fw-bold mb-3">Remove court</h2>
+
+                <p>
+                    Are you sure you want to remove
+                    <strong>{{ court.name }}</strong> ({{ court.sport_center.name }})
+                    from the active list?
+                </p>
+                <p class="text-muted">
+                    The court will no longer be shown to users. Previous booking
+                    data will be kept.
+                </p>
+
+                <form method="POST" class="d-flex gap-2">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Yes, remove</button>
+                    <a href="{% url 'admin_court_list' %}" class="btn btn-outline-secondary">
+                        Cancel
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

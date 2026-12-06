@@ -84,3 +84,23 @@ Stop the server with `Ctrl + C`.
 pip install -r requirements.txt
 python manage.py migrate
 ```
+
+## Sprint 3 features
+
+-   **Recommendations** (`/recommendations/`): AI court recommendations built with
+    scikit-learn. Choose a sport, city and/or max price.
+-   **Admin pages** (`/manage/courts/`, `/manage/bookings/`): visible only to users
+    with admin rights (`is_staff`). Accounts made with `createsuperuser` already have them.
+
+Fill the database with demo data (centers, courts, time slots, demo users and bookings).
+Safe to run more than once:
+
+``` powershell
+python manage.py seed_data
+```
+
+Run the tests:
+
+``` powershell
+python manage.py test
+```

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Booking #{{ booking.id }} - Courtly{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+
+        <a href="{% url 'admin_booking_list' %}" class="btn btn-outline-secondary mb-4">
+            ← Back to bookings
+        </a>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h2 class="fw-bold mb-4">Booking #{{ booking.id }}</h2>
+
+                <dl class="row mb-4">
+                    <dt class="col-sm-5">User</dt>
+                    <dd class="col-sm-7">{{ booking.user.username }}</dd>
+
+                    <dt class="col-sm-5">Court</dt>
+                    <dd class="col-sm-7">{{ booking.court.name }}</dd>
+
+                    <dt class="col-sm-5">Date</dt>
+                    <dd class="col-sm-7">{{ booking.time_slot.date|date:"d M Y" }}</dd>
+
+                    <dt class="col-sm-5">Time</dt>
+                    <dd class="col-sm-7">
+                        {{ booking.time_slot.start_time|time:"H:i" }}
+                        -
+                        {{ booking.time_slot.end_time|time:"H:i" }}
+                    </dd>
+
+                    <dt class="col-sm-5">Amount</dt>
+                    <dd class="col-sm-7">
+                        {% if payment %}€{{ payment.amount|floatformat:2 }}{% else %}—{% endif %}
+                    </dd>
+
+                    <dt class="col-sm-5">Booking status</dt>
+                    <dd class="col-sm-7">
+                        {% include "management/includes/status_badge.html" with status=booking.status %}
+                    </dd>
+
+                    <dt class="col-sm-5">Payment status</dt>
+                    <dd class="col-sm-7">
+                        {% if payment %}
+                            {% include "management/includes/status_badge.html" with status=payment.status %}
+                        {% else %}—{% endif %}
+                    </dd>
+                </dl>
+
+                <h5 class="fw-bold">Change status</h5>
+                {% if can_change %}
+                    <form method="POST"
+                          action="{% url 'admin_booking_change_status' booking.id %}"
+                          class="d-flex gap-2">
+                        {% csrf_token %}
+                        {{ status_form.status }}
+                        <button type="submit" class="btn btn-primary">Save</button>
+                    </form>
+                {% else %}
+                    <p class="text-muted mb-0">
+                        No status changes are allowed for this booking right now.
+                    </p>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
